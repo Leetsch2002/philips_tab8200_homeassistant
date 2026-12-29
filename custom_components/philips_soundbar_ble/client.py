@@ -17,6 +17,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_call_later
 from homeassistant.util import dt as dt_util
 
+from .const import DOMAIN
 from .protocol import (
     CHAR_UUID,
     FEATURES,
@@ -189,12 +190,19 @@ class SoundbarClient:
 
     async def _write(self, frame: bytes) -> None:
         if (client := self._client) is None or not client.is_connected:
-            raise HomeAssistantError("Die Soundbar ist nicht verbunden")
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="not_connected",
+            )
         try:
             self._record("tx", frame)
             await client.write_gatt_char(CHAR_UUID, frame, response=False)
         except (BleakError, TimeoutError) as err:
-            raise HomeAssistantError(f"Befehl fehlgeschlagen: {err}") from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="command_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
 
     async def press(self, key: Key) -> None:
         """Press one key."""
@@ -220,7 +228,10 @@ class SoundbarClient:
         """Mute or unmute. The key is a toggle."""
         async with self._command_lock:
             if self.state.muted is None:
-                raise HomeAssistantError("Der Stumm-Status ist noch unbekannt")
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN,
+                    translation_key="mute_unknown",
+                )
             if self.state.muted != mute:
                 await self._send(Key.MUTE)
 
@@ -245,7 +256,10 @@ class SoundbarClient:
                 except TimeoutError:
                     continue
             if self.state.sound_mode != target:
-                raise HomeAssistantError("Der Klangmodus wurde nicht erreicht")
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN,
+                    translation_key="sound_mode_not_reached",
+                )
 
     async def set_source(self, source: int) -> None:
         """Select a source."""

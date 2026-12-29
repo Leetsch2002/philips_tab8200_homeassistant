@@ -106,7 +106,7 @@ async def test_flow(hass):
 
 async def test_source_features_diagnostics(hass, bar):
     from custom_components.philips_soundbar_ble.diagnostics import async_get_config_entry_diagnostics as diag
-    s = hass.states.get(MP).attributes; assert s["source"] == "Bluetooth" and s["sound_mode_raw"] == 4 and s["source_list"] == list(SOURCES)
+    s = hass.states.get(MP).attributes; assert s["source"] == "bluetooth" and s["sound_mode_raw"] == 4 and s["source_list"] == list(SOURCES)
     for n in SOURCES:
         await call(hass, "select_source", source=n); assert hass.states.get(MP).attributes["source"] == n
     for e, first in (("switch.philips_tab8200_surround", "off"), ("switch.philips_tab8200_dialogue_enhancement", "on")):
@@ -126,7 +126,7 @@ async def test_playback(hass, bar):
     await call(hass, "media_pause"); assert st().state == "paused" and n() == 2
     bar.rep(5, 0x21, bytes(4)); assert st().state == "paused"
     await call(hass, "media_play_pause"); assert st().state == "playing" and n() == 3
-    await call(hass, "select_source", source="HDMI eARC/ARC"); assert st().state == "on" and not st().attributes["supported_features"] & (F.PLAY | F.NEXT_TRACK)
+    await call(hass, "select_source", source="hdmi_arc"); assert st().state == "on" and not st().attributes["supported_features"] & (F.PLAY | F.NEXT_TRACK)
 
 async def test_release_while_connecting(hass, bar):
     """Turning the switch off must win against a connection attempt."""
@@ -141,7 +141,18 @@ async def test_release_while_connecting(hass, bar):
 
 async def test_sound_modes(hass, bar):
     with patch.object(C, "SOUND_MODE_TIMEOUT", 0.05):
-        for m in ("Sprache", "Film", "Stadion", "Musik", "Musik"):
+        for m in ("voice", "movie", "stadium", "music", "music"):
             await call(hass, "select_sound_mode", sound_mode=m); assert hass.states.get(MP).attributes["sound_mode"] == m
         with patch.object(Bar, "next_mode", lambda self: bytes([1, 0, 0, 0])), pytest.raises(HomeAssistantError):
-            await call(hass, "select_sound_mode", sound_mode="Film")
+            await call(hass, "select_sound_mode", sound_mode="movie")
+
+@pytest.mark.parametrize("lang", ["en", "de"])
+async def test_translations(hass, bar, lang):
+    """Every source, sound mode and error has a text."""
+    from homeassistant.helpers.translation import async_get_translations
+    from custom_components.philips_soundbar_ble.protocol import SOUND_MODES
+    e = await async_get_translations(hass, lang, "entity", [D]); x = await async_get_translations(hass, lang, "exceptions", [D])
+    for a, names in (("source", SOURCES), ("sound_mode", SOUND_MODES)):
+        for n in names: assert e[f"component.{D}.entity.media_player.soundbar.state_attributes.{a}.state.{n}"]
+    for k in ("not_connected", "command_failed", "mute_unknown", "sound_mode_not_reached"): assert x[f"component.{D}.exceptions.{k}.message"]
+    assert hass.states.get(MP).name == "Philips TAB8200"

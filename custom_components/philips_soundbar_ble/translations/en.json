@@ -24,6 +24,30 @@
         "name": "Next sound mode"
       }
     },
+    "media_player": {
+      "soundbar": {
+        "state_attributes": {
+          "sound_mode": {
+            "state": {
+              "movie": "Movie",
+              "music": "Music",
+              "voice": "Voice",
+              "stadium": "Stadium"
+            }
+          },
+          "source": {
+            "state": {
+              "hdmi_arc": "HDMI eARC/ARC",
+              "bluetooth": "Bluetooth",
+              "le_audio": "LE Audio (Bluetooth)",
+              "optical": "Optical",
+              "usb": "USB Direct",
+              "aux": "Audio in"
+            }
+          }
+        }
+      }
+    },
     "switch": {
       "connection": {
         "name": "Bluetooth connection"
@@ -34,6 +58,20 @@
       "dialogue": {
         "name": "Dialogue enhancement"
       }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "The soundbar is not connected"
+    },
+    "command_failed": {
+      "message": "Command failed: {error}"
+    },
+    "mute_unknown": {
+      "message": "The mute state is not known yet"
+    },
+    "sound_mode_not_reached": {
+      "message": "The sound mode could not be reached"
     }
   }
 }

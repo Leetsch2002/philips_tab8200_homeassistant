@@ -20,7 +20,12 @@ Control a Philips TAB8200 soundbar from Home Assistant over Bluetooth Low Energy
 | Button "Next sound mode" | Steps to the next sound mode |
 | Switch "Bluetooth connection" | Turn it off to release the soundbar for the Philips app |
 
-State changes made with the remote show up in Home Assistant by themselves.
+State changes made with the remote show up in Home Assistant by themselves. The integration is available in English and German.
+
+In automations, use these values:
+
+- `source`: `hdmi_arc`, `bluetooth`, `le_audio`, `optical`, `usb`, `aux`
+- `sound_mode`: `movie`, `music`, `voice`, `stadium`
 
 ## Limitations
 
@@ -28,7 +33,6 @@ State changes made with the remote show up in Home Assistant by themselves.
 - **The Philips app and Home Assistant cannot be connected at the same time.** Turn off the "Bluetooth connection" switch before you open the app.
 - "Off" means that Home Assistant has no connection. It therefore also shows "off" when the soundbar is out of range or the app is connected.
 - On HDMI, optical and the audio input, Home Assistant does not know whether something is playing.
-- Source names, sound mode names and some error messages are in German for now: Optisch (optical), Audioeingang (audio input), Film (movie), Musik (music), Sprache (voice), Stadion (stadium).
 - Bass and treble are not supported.
 
 ## Requirements
@@ -40,11 +44,13 @@ Only the TAB8200 was tested. Other Philips soundbars are not detected.
 
 ## Installation
 
-**With HACS**
+**With the Marketplace (Home Assistant 2026.11 or newer)**
 
-1. In HACS, open the menu at the top right and choose *Custom repositories*.
-2. Add `https://github.com/Leetsch2002/philips_tab8200_homeassistant` with the type *Integration*.
-3. Download the integration and restart Home Assistant.
+The Marketplace is built into Home Assistant and replaces HACS.
+
+1. Go to *Settings → Marketplace* and select *Add from link* at the top right. The Marketplace may ask you to connect your GitHub account.
+2. Under *GitHub link*, enter `Leetsch2002/philips_tab8200_homeassistant` and select *Add*. If it asks for the type, choose the integration type.
+3. Open the project and install it.
 
 **By hand**
 

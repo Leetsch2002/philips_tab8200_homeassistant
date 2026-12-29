@@ -58,20 +58,21 @@ def volume_frame(volume: int) -> bytes:
     return _set_frame(b"\x01\x02\x12", bytes([0, 0, volume, 0]))
 
 
-# Value per source, in the order of the app's list.
+# Value per source, in the order of the app's list. The keys are translated in
+# translations/*.json.
 SOURCES = {
-    "HDMI eARC/ARC": 0x200,
-    "Bluetooth": 0x08,
-    "LE Audio (Bluetooth)": 0x400,
-    "Optisch": 0x10,
-    "USB Direct": 0x20,
-    "Audioeingang": 0x40,
+    "hdmi_arc": 0x200,
+    "bluetooth": 0x08,
+    "le_audio": 0x400,
+    "optical": 0x10,
+    "usb": 0x20,
+    "aux": 0x40,
 }
 
 
-# Names as in the app. 2 was reported while the app showed "Sprache"; the
+# Modes as in the app. 2 was reported while the app showed "Voice"; the
 # others follow from the order in which the key steps through them.
-SOUND_MODES = {"Film": 0x04, "Musik": 0x01, "Sprache": 0x02, "Stadion": 0x40}
+SOUND_MODES = {"movie": 0x04, "music": 0x01, "voice": 0x02, "stadium": 0x40}
 
 # Sources whose playback the soundbar can control.
 PLAYBACK_SOURCES = frozenset({0x08, 0x400, 0x20})

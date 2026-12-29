@@ -35,6 +35,7 @@ class SoundbarMediaPlayer(SoundbarEntity, MediaPlayerEntity):
     """The soundbar. "Off" means that no connection is possible."""
 
     _attr_name = None
+    _attr_translation_key = "soundbar"
     _attr_device_class = MediaPlayerDeviceClass.SPEAKER
     _base_features = (
         Feature.TURN_OFF
@@ -105,7 +106,7 @@ class SoundbarMediaPlayer(SoundbarEntity, MediaPlayerEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """Return the raw values, to help naming the sound modes."""
+        """Return the raw values."""
         state = self._client.state
         return {"volume_raw": state.volume, "sound_mode_raw": state.sound_mode}
 

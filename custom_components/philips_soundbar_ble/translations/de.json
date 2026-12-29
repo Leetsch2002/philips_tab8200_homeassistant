@@ -24,6 +24,30 @@
         "name": "Nächster Klangmodus"
       }
     },
+    "media_player": {
+      "soundbar": {
+        "state_attributes": {
+          "sound_mode": {
+            "state": {
+              "movie": "Film",
+              "music": "Musik",
+              "voice": "Sprache",
+              "stadium": "Stadion"
+            }
+          },
+          "source": {
+            "state": {
+              "hdmi_arc": "HDMI eARC/ARC",
+              "bluetooth": "Bluetooth",
+              "le_audio": "LE Audio (Bluetooth)",
+              "optical": "Optisch",
+              "usb": "USB Direct",
+              "aux": "Audioeingang"
+            }
+          }
+        }
+      }
+    },
     "switch": {
       "connection": {
         "name": "Bluetooth-Verbindung"
@@ -34,6 +58,20 @@
       "dialogue": {
         "name": "Dialogverstärkung"
       }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "Die Soundbar ist nicht verbunden"
+    },
+    "command_failed": {
+      "message": "Befehl fehlgeschlagen: {error}"
+    },
+    "mute_unknown": {
+      "message": "Der Stumm-Status ist noch unbekannt"
+    },
+    "sound_mode_not_reached": {
+      "message": "Der Klangmodus wurde nicht erreicht"
     }
   }
 }
