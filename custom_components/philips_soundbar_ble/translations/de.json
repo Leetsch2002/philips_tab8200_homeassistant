@@ -1,0 +1,39 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Soundbar einrichten?"
+      },
+      "user": {
+        "description": "Soundbar auswählen. Sie muss eingeschaltet sein.",
+        "data": {
+          "address": "Soundbar"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet oder in Arbeit",
+      "no_devices_found": "Keine Soundbar gefunden. Ist sie eingeschaltet und die Philips-App getrennt?",
+      "already_in_progress": "Bereits eingerichtet oder in Arbeit"
+    }
+  },
+  "entity": {
+    "button": {
+      "sound_mode": {
+        "name": "Nächster Klangmodus"
+      }
+    },
+    "switch": {
+      "connection": {
+        "name": "Bluetooth-Verbindung"
+      },
+      "surround": {
+        "name": "Surround"
+      },
+      "dialogue": {
+        "name": "Dialogverstärkung"
+      }
+    }
+  }
+}

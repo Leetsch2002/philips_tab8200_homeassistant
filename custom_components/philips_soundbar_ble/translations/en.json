@@ -1,0 +1,39 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Set up the soundbar?"
+      },
+      "user": {
+        "description": "Pick the soundbar. It has to be on.",
+        "data": {
+          "address": "Soundbar"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured or in progress",
+      "no_devices_found": "No soundbar found. Is it on, and the Philips app disconnected?",
+      "already_in_progress": "Already configured or in progress"
+    }
+  },
+  "entity": {
+    "button": {
+      "sound_mode": {
+        "name": "Next sound mode"
+      }
+    },
+    "switch": {
+      "connection": {
+        "name": "Bluetooth connection"
+      },
+      "surround": {
+        "name": "Surround"
+      },
+      "dialogue": {
+        "name": "Dialogue enhancement"
+      }
+    }
+  }
+}
